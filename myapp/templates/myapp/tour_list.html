@@ -1,0 +1,35 @@
+<div class="container-fluid mt-5 px-5">
+    <div class="row g-4">
+
+        {% for tour in tours %}
+        <div class="col-lg-3 col-md-4 col-sm-6">
+
+            <div class="card tour-card h-100 text-center">
+
+                {% if tour.image %}
+                <img src="{{ tour.image.url }}"
+                     class="card-img-top"
+                     alt="{{ tour.title }}">
+                {% endif %}
+
+                <div class="card-body">
+                    <h5 class="card-title">{{ tour.title }}</h5>
+
+                    <p class="card-text">
+                        {{ tour.description|truncatewords:15 }}
+                    </p>
+
+                    <p class="price">₹ {{ tour.price }}</p>
+
+                    <a href="{% url 'tour_detail' tour.id %}"
+                       class="btn btn-primary w-100 btn-sm">
+                        View Details
+                    </a>
+                </div>
+
+            </div>
+        </div>
+        {% endfor %}
+
+    </div>
+</div>

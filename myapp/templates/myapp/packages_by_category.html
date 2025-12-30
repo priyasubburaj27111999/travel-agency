@@ -1,0 +1,132 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block background_image %}bg_packages_category.png{% endblock %}
+
+{% block extra_head %}
+<style>
+    /* Removed body background */
+
+    /* CONTAINER */
+
+
+    /* CARD */
+    .card {
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+        overflow: hidden;
+        /* margin: 25px auto;  REMOVED for grid */
+        width: 100%;
+        height: 100%;
+        /* Equal height */
+    }
+
+    /* IMAGE WRAPPER */
+    .card-img-wrapper {
+        width: 100%;
+        height: 180px;
+        /* 👈 compact image */
+        background: #f5f5f5;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    /* IMAGE */
+    .card-img {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+        /* 👈 FULL image visible */
+    }
+
+    /* BODY */
+    .card-body {
+        padding: 14px 16px;
+        text-align: center;
+    }
+
+    /* TAGS */
+    .meta {
+        display: flex;
+        justify-content: center;
+        gap: 8px;
+        margin-bottom: 6px;
+    }
+
+    .meta span {
+        background: #e0f2fe;
+        color: #0369a1;
+        font-size: 12px;
+        padding: 4px 9px;
+        border-radius: 20px;
+        font-weight: 600;
+    }
+
+    /* PLACE */
+    .place {
+        font-size: 17px;
+        font-weight: 700;
+        margin-bottom: 4px;
+    }
+
+    /* DESCRIPTION */
+    .description {
+        font-size: 13px;
+        color: #475569;
+        line-height: 1.4;
+        margin-bottom: 8px;
+
+        display: -webkit-box;
+        overflow: hidden;
+    }
+
+    /* PRICE */
+    .price {
+        font-size: 16px;
+        font-weight: 700;
+        color: #0ea5e9;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row g-4"> <!-- Grid Row -->
+        {% for p in packages %}
+        <div class="col-lg-4 col-md-6"> <!-- Grid Column: 3 per row (lg), 2 per row (md) -->
+            <div class="card">
+
+                {% if p.image %}
+                <div class="card-img-wrapper">
+                    <img src="{{ p.image.url }}" class="card-img">
+                </div>
+                {% endif %}
+
+                <div class="card-body">
+
+                    <div class="meta">
+                        <span>📍 {{ p.location }}</span>
+                        <span>🕒 {{ p.duration }}</span>
+                    </div>
+
+                    <div class="place">{{ p.location }}</div>
+
+                    <div class="description">
+                        {{ p.description }}
+                    </div>
+
+                    <div class="price">₹ {{ p.price }}</div>
+
+                    <a href="{% url 'package_detail' p.id %}" class="btn btn-outline-primary btn-sm mt-3"
+                        style="width: 100%;">
+                        View Details
+                    </a>
+
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

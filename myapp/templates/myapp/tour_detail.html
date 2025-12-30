@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block background_image %}bg_tour_detail.png{% endblock %}
+{% block content %}
+
+<div class="container mt-4">
+
+    <!-- BACK BUTTON -->
+    <a href="{% url 'india_tours' %}" class="btn btn-secondary btn-sm mb-3">
+        <i class="bi bi-arrow-left"></i> Back
+    </a>
+
+    <h3 class="text-center mb-4">
+        <i class="bi bi-geo-alt-fill text-danger"></i>
+        {{ tour.title }} – Tour Plan
+    </h3>
+
+    <div class="row g-3">
+
+        <!-- DAY 1 -->
+        <div class="col-md-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <h5>
+                        <i class="bi bi-calendar-check text-primary"></i>
+                        Day 1
+                    </h5>
+                    <p>{{ tour.day1 }}</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- DAY 2 -->
+        <div class="col-md-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <h5>
+                        <i class="bi bi-calendar-event text-success"></i>
+                        Day 2
+                    </h5>
+                    <p>{{ tour.day2 }}</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- DAY 3 -->
+        <div class="col-md-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <h5>
+                        <i class="bi bi-calendar-heart text-warning"></i>
+                        Day 3
+                    </h5>
+                    <p>{{ tour.day3 }}</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

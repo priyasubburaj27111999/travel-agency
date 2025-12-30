@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <h2 class="section-title text-center mb-5">
+        🌍 <span>Top Destinations</span>
+    </h2>
+
+    <div class="row g-4">
+
+        <!-- India Tours -->
+        <div class="col-md-4">
+            <a href="{% url 'category_packages' 'india' %}" class="card-link text-decoration-none">
+                <div class="destination-card text-center p-4 h-100">
+                    <i class="bi bi-geo-alt-fill fs-1 text-primary mb-3"></i>
+                    <h4>India Tours</h4>
+                    <p>Explore beautiful places across India</p>
+                </div>
+            </a>
+        </div>
+
+        <!-- International Tours -->
+        <div class="col-md-4">
+            <a href="{% url 'category_packages' 'international' %}" class="card-link text-decoration-none">
+                <div class="destination-card text-center p-4 h-100">
+                    <i class="bi bi-globe fs-1 text-primary mb-3"></i>
+                    <h4>International Tours</h4>
+                    <p>Discover amazing countries worldwide</p>
+                </div>
+            </a>
+        </div>
+
+        <!-- Honeymoon Tours -->
+        <div class="col-md-4">
+            <a href="{% url 'category_packages' 'honeymoon' %}" class="card-link text-decoration-none">
+                <div class="destination-card text-center p-4 h-100">
+                    <i class="bi bi-heart-fill fs-1 text-primary mb-3"></i>
+                    <h4>Honeymoon Tours</h4>
+                    <p>Romantic trips for couples</p>
+                </div>
+            </a>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

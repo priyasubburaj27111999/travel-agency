@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="d-flex align-items-center justify-content-center" style="min-height: 80vh;">
+    <div class="col-md-5 col-lg-4">
+        <div class="card shadow-lg border-0 p-4">
+            <div class="text-center mb-4">
+                <i class="bi bi-person-plus-fill text-gold display-4"></i>
+                <h3 class="fw-bold mt-3" style="font-family: var(--font-heading);">Join Us</h3>
+                <p class="text-muted">Create your account to start planning</p>
+            </div>
+
+            {% if messages %}
+            {% for message in messages %}
+            <div class="alert alert-danger">{{ message }}</div>
+            {% endfor %}
+            {% endif %}
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <div class="mb-3">
+                    <label class="form-label text-muted fw-bold small text-uppercase">Username</label>
+                    <input type="text" name="username" class="form-control" placeholder="Choose a username" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label text-muted fw-bold small text-uppercase">Email</label>
+                    <input type="email" name="email" class="form-control" placeholder="your@email.com" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label text-muted fw-bold small text-uppercase">Password</label>
+                    <input type="password" name="password1" class="form-control" placeholder="Create a password"
+                        required>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label text-muted fw-bold small text-uppercase">Confirm Password</label>
+                    <input type="password" name="password2" class="form-control" placeholder="Confirm your password"
+                        required>
+                </div>
+
+                <button class="btn btn-premium w-100 py-2">Create Account</button>
+            </form>
+
+            <div class="text-center mt-4">
+                <p class="small text-muted mb-0">
+                    Already have an account?
+                    <a href="{% url 'login' %}" class="fw-bold text-primary text-decoration-none">Login</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

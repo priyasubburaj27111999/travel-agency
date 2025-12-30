@@ -1,0 +1,498 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block background_image %}bg_accommodations.png{% endblock %}
+
+{% block extra_head %}
+<!-- Font Awesome Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+    /* Body background handled by base.html */
+    /* body{ background:#f4f6f8; ... } removed */
+
+    /* Keeping font family if needed, but base has it too */
+
+    /* =========================
+   SECTION BACKGROUND STYLE
+========================= */
+    .honeymoon-accommodation,
+    .domestic-accommodation,
+    .international-accommodation {
+        background: rgba(248, 249, 250, 0.9);
+        /* increased opacity for readability over img */
+        position: relative;
+        padding: 60px 0;
+        border-radius: 12px;
+        /* rounded corners */
+        margin-bottom: 30px;
+    }
+
+    .honeymoon-accommodation::before,
+    .domestic-accommodation::before,
+    .international-accommodation::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image: radial-gradient(rgba(0, 0, 0, 0.04) 1px, transparent 1px);
+        background-size: 20px 20px;
+        opacity: 0.35;
+        pointer-events: none;
+    }
+
+    .honeymoon-accommodation .container,
+    .domestic-accommodation .container,
+    .international-accommodation .container {
+        position: relative;
+        z-index: 2;
+    }
+
+    /* =========================
+   ACCOMMODATION CARD GRID
+========================= */
+    .accommodation-cards {
+        border-radius: 16px;
+        max-width: 1000px;
+        margin: auto;
+        padding: 40px 20px;
+        background: #fff;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 20px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+    }
+
+    /* =========================
+   CARD STYLE
+========================= */
+    .accommodation-card,
+    .card,
+    .card-box {
+        background: #fff;
+        border-radius: 14px;
+        box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
+        transition: all 0.3s ease;
+    }
+
+    .accommodation-card:hover,
+    .card:hover,
+    .card-box:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+    }
+
+    /* =========================
+   CARD IMAGE
+========================= */
+    .card-img-top {
+        height: 200px;
+        object-fit: cover;
+        border-radius: 14px 14px 0 0;
+    }
+
+    /* =========================
+   CARD BODY
+========================= */
+    .card-body {
+        padding: 20px;
+    }
+
+    .card-body ul {
+        padding-left: 18px;
+    }
+
+    .card-body ul li {
+        margin-bottom: 8px;
+        font-size: 15px;
+        color: #334155;
+    }
+
+    /* =========================
+   DOMESTIC STYLE
+========================= */
+    .domestic {
+        border-top: 5px solid #0d6efd;
+    }
+
+    .domestic-badge {
+        background-color: #0d6efd;
+        color: #fff;
+        font-size: 12px;
+        padding: 4px 10px;
+        border-radius: 20px;
+        display: inline-block;
+        margin-bottom: 10px;
+    }
+
+    /* =========================
+   INTERNATIONAL STYLE
+========================= */
+    .international {
+        border-top: 5px solid #198754;
+    }
+
+    .international-badge {
+        background-color: #198754;
+        color: #fff;
+        font-size: 12px;
+        padding: 4px 10px;
+        border-radius: 20px;
+        display: inline-block;
+        margin-bottom: 10px;
+    }
+
+    /* =========================
+   ICON LIST STYLE
+========================= */
+    .item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 10px;
+        font-size: 14px;
+        color: #334155;
+    }
+
+    .item i {
+        font-size: 18px;
+        color: #0ea5e9;
+        width: 24px;
+    }
+
+    /* =========================
+   TAG STYLE
+========================= */
+    .tag {
+        display: inline-block;
+        background: #e0f2fe;
+        color: #0369a1;
+        font-size: 12px;
+        font-weight: 600;
+        padding: 4px 10px;
+        border-radius: 20px;
+        margin-bottom: 12px;
+    }
+
+    /* PAGE BACKGROUND */
+    /* body{ background: ... } REMOVED */
+
+    /* SECTION BACKGROUND */
+    .accommodation-section {
+        position: relative;
+        padding: 70px 20px;
+        background: rgba(255, 255, 255, 0.9);
+        /* increased opacity */
+    }
+
+    /* SOFT PATTERN EFFECT */
+    .accommodation-section::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+            radial-gradient(circle at 20% 20%, rgba(99, 102, 241, 0.06), transparent 40%),
+            radial-gradient(circle at 80% 30%, rgba(14, 165, 233, 0.06), transparent 45%),
+            radial-gradient(circle at 50% 80%, rgba(16, 185, 129, 0.05), transparent 45%);
+        pointer-events: none;
+    }
+
+    /* CARD CONTAINER GLASS EFFECT */
+    .accommodation-cards {
+        background: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(8px);
+    }
+
+    /* SECTION TITLES */
+    .accommodation-section h2 {
+        font-weight: 700;
+        color: #0f172a;
+    }
+
+    .accommodation-section p {
+        color: #475569;
+    }
+
+    /* CARD HOVER SMOOTH */
+    .card-box {
+        transition: all 0.3s ease;
+    }
+
+    .card-box:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.12);
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+
+    <!-- SECTION TITLE -->
+    <h2 class="text-center mb-4" style="color: white; text-shadow: 2px 2px 4px rgba(0,0,0,0.7);">Tour Accommodation</h2>
+
+    <div class="row g-4">
+        <section class="domestic-accommodation py-5">
+            <div class="container">
+
+                <!-- Heading -->
+                <div class="text-center mb-5">
+                    <h2 class="fw-bold">Domestic Tour – Accommodation</h2>
+                    <p class="text-muted">
+                        Comfortable stays across India for families, couples, and group travelers.
+                    </p>
+                </div>
+
+                <!-- Cards -->
+                <div class="row g-4">
+
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card h-100 shadow-sm border-0">
+                            <div class="card-body">
+                                <h5 class="card-title">🏨 Hotels & Homestays</h5>
+                                <p class="card-text">
+                                    Verified hotels, resorts, and homestays
+                                    selected for comfort and affordability.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card h-100 shadow-sm border-0">
+                            <div class="card-body">
+                                <h5 class="card-title">🛏 Comfortable Rooms</h5>
+                                <p class="card-text">
+                                    Clean, spacious, and well-maintained rooms
+                                    suitable for all age groups.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card h-100 shadow-sm border-0">
+                            <div class="card-body">
+                                <h5 class="card-title">🍽 Complimentary Breakfast</h5>
+                                <p class="card-text">
+                                    Daily breakfast included in most domestic
+                                    accommodation packages.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card h-100 shadow-sm border-0">
+                            <div class="card-body">
+                                <h5 class="card-title">🚿 Attached Bathrooms</h5>
+                                <p class="card-text">
+                                    Attached bathrooms with hot water
+                                    facilities for convenience.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card h-100 shadow-sm border-0">
+                            <div class="card-body">
+                                <h5 class="card-title">🛡 Safe & Secure Stay</h5>
+                                <p class="card-text">
+                                    Family-friendly and secure accommodations
+                                    across hill stations, beaches, and cities.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+        <section class="international-accommodation py-5">
+            <div class="container">
+
+                <!-- Heading -->
+                <div class="text-center mb-5">
+                    <h2 class="fw-bold">International Tour – Accommodation</h2>
+                    <p class="text-muted">
+                        Luxury international stays with premium hospitality and amenities.
+                    </p>
+                </div>
+
+                <!-- Cards -->
+                <div class="row g-4">
+
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card h-100 shadow-sm border-0">
+                            <div class="card-body">
+                                <h5 class="card-title">⭐ 3★ / 4★ / 5★ Hotels</h5>
+                                <p class="card-text">
+                                    Carefully selected star-category hotels
+                                    offering global standards of comfort.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card h-100 shadow-sm border-0">
+                            <div class="card-body">
+                                <h5 class="card-title">📶 Free Wi-Fi & Amenities</h5>
+                                <p class="card-text">
+                                    High-speed Wi-Fi, air-conditioning,
+                                    and modern in-room facilities.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card h-100 shadow-sm border-0">
+                            <div class="card-body">
+                                <h5 class="card-title">🍽 Meal Plans</h5>
+                                <p class="card-text">
+                                    Breakfast and dinner options
+                                    included based on selected packages.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card h-100 shadow-sm border-0">
+                            <div class="card-body">
+                                <h5 class="card-title">🧹 Daily Housekeeping</h5>
+                                <p class="card-text">
+                                    Professional housekeeping services
+                                    ensuring a clean and pleasant stay.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card h-100 shadow-sm border-0">
+                            <div class="card-body">
+                                <h5 class="card-title">✈ Prime Locations</h5>
+                                <p class="card-text">
+                                    Hotels located near airports,
+                                    city centers, and major attractions.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+
+    </div>
+
+    <section class="honeymoon-accommodation py-5">
+        <div class="container">
+
+            <!-- Heading -->
+            <div class="text-center mb-5">
+                <h2 class="fw-bold">Honeymoon Packages – Accommodation</h2>
+                <p class="text-muted">
+                    Romantic stays designed for couples to create unforgettable memories.
+                </p>
+            </div>
+
+            <!-- Cards -->
+            <div class="row g-4">
+
+                <!-- Card 1 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100 shadow-sm border-0">
+                        <div class="card-body">
+                            <h5 class="card-title">💑 Romantic Stay</h5>
+                            <p class="card-text">
+                                Handpicked accommodations that offer privacy, comfort,
+                                and a romantic atmosphere for couples.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100 shadow-sm border-0">
+                        <div class="card-body">
+                            <h5 class="card-title">🏨 Luxury Resorts</h5>
+                            <p class="card-text">
+                                Premium resorts with romantic décor, king-size beds,
+                                balconies, and candlelight dinner arrangements.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100 shadow-sm border-0">
+                        <div class="card-body">
+                            <h5 class="card-title">🏖 Beachside Villas</h5>
+                            <p class="card-text">
+                                Sea-facing villas with private pools,
+                                sunset views, and couple spa services.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100 shadow-sm border-0">
+                        <div class="card-body">
+                            <h5 class="card-title">⛰ Hill Station Hotels</h5>
+                            <p class="card-text">
+                                Cozy hotels with mountain views,
+                                peaceful ambiance, and scenic surroundings.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100 shadow-sm border-0">
+                        <div class="card-body">
+                            <h5 class="card-title">💎 Special Inclusions</h5>
+                            <ul class="mb-0">
+                                <li>Welcome drink</li>
+                                <li>Flower bed decoration</li>
+                                <li>Cake or wine</li>
+                                <li>Candlelight dinner</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 6 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100 shadow-sm border-0">
+                        <div class="card-body">
+                            <h5 class="card-title">🔐 Privacy & Safety</h5>
+                            <p class="card-text">
+                                Verified hotels and trusted partners
+                                ensuring safety, comfort, and complete privacy.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Button -->
+            <div class="text-center mt-5">
+                <a href="#" class="btn btn-warning px-4 py-2 fw-semibold">
+                    Book Your Dream Honeymoon
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+</div>
+{% endblock %}\n
